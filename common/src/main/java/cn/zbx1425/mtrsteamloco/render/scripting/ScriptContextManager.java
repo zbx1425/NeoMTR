@@ -4,7 +4,7 @@ import java.util.*;
 
 public class ScriptContextManager {
 
-    public static final Map<AbstractScriptContext, ScriptHolder> livingContexts = new HashMap<>();
+    public static final Map<AbstractScriptContext, ScriptHolder> livingContexts = new LinkedHashMap<>();
 
     public static void trackContext(AbstractScriptContext context, ScriptHolder scriptHolder) {
         synchronized (livingContexts) {
